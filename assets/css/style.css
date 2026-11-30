@@ -271,6 +271,20 @@ em{font-style:normal;color:var(--volt)}
 .card--xl::before{background:radial-gradient(500px circle at var(--mx) var(--my),rgba(47,213,106,.18),transparent 45%)}
 .card--lg{grid-column:span 5}
 .card--half{grid-column:span 6;min-height:300px}
+/* call-to-action card closing the grid */
+.card--cta{grid-column:span 7;background:linear-gradient(140deg,#e3141b 0%,#a80b10 70%,#6e0609 100%);color:#fff;border-color:transparent}
+.card--cta::before{background:radial-gradient(420px circle at var(--mx) var(--my),rgba(255,255,255,.18),transparent 45%)}
+.card--cta .card__tag{color:rgba(255,255,255,.8)}
+.card--cta h3{font-size:clamp(24px,2.3vw,36px)}
+.card.card--cta p{color:rgba(255,255,255,.88);margin-bottom:22px}
+.card--cta .card__art svg{max-height:150px}
+.art-cta .ecg{stroke:#fff!important;stroke-width:3!important;stroke-dasharray:700;stroke-dashoffset:700;animation:ecg 2.6s linear infinite}
+@keyframes ecg{60%,100%{stroke-dashoffset:0}}
+.btn--white{background:#fff;color:var(--ink);align-self:flex-start}
+.btn--white::before{background:var(--ink)}
+.card--cta:hover .btn--white{color:#fff}
+.card--cta:hover .btn--white::before{transform:translateY(0)}
+.card--cta:hover .btn--white svg{transform:translateX(4px)}
 .card__art{flex:1;display:grid;place-items:center;min-height:150px;margin-bottom:20px}
 .card__art svg{width:100%;max-height:220px}
 .card__art svg *{fill:none;stroke:var(--paper-ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
@@ -315,8 +329,8 @@ em{font-style:normal;color:var(--volt)}
 .art-mill .grains circle{fill:var(--amber)!important;stroke:none!important;animation:grain-fall 1.4s linear infinite}
 .art-mill .grains circle:nth-child(2){animation-delay:.45s}.art-mill .grains circle:nth-child(3){animation-delay:.9s}
 @keyframes grain-fall{from{transform:translateY(-10px);opacity:0}30%{opacity:1}to{transform:translateY(30px);opacity:0}}
-@media (max-width:1000px){.card,.card--lg,.card--half{grid-column:span 6}.card--xl{grid-column:span 12;grid-row:auto}}
-@media (max-width:640px){.card,.card--lg,.card--half,.card--xl{grid-column:span 12;min-height:0}}
+@media (max-width:1000px){.card,.card--lg,.card--half{grid-column:span 6}.card--xl,.card--cta{grid-column:span 12;grid-row:auto}}
+@media (max-width:640px){.card,.card--lg,.card--half,.card--xl,.card--cta{grid-column:span 12;min-height:0}}
 
 /* ---------- stats ---------- */
 .stats{position:relative;background:var(--green);color:#fff;padding:clamp(90px,10vw,140px) 0 60px;overflow:hidden}
